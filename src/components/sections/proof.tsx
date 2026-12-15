@@ -3,9 +3,6 @@ import { Reveal } from "@/components/reveal"
 const INDUSTRIES = [
   "Real Estate & Hospitality",
   "Marketing & Media",
-  "Robotics",
-  "Consumer Products",
-  "Financial Services",
 ]
 
 export function Proof() {
@@ -19,7 +16,7 @@ export function Proof() {
         </Reveal>
         <Reveal delay={100}>
           <h2 className="m-0 mb-10 max-w-[24ch] font-display text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.15] tracking-[-0.01em] text-bv-text-primary">
-            Built for operators across industries.
+            Built for businesses that run on fast response.
           </h2>
         </Reveal>
         <Reveal delay={200}>
@@ -33,8 +30,8 @@ export function Proof() {
         </Reveal>
         <Reveal delay={300}>
           <p className="mt-8 max-w-[70ch] font-body text-[0.9375rem] font-light leading-[1.75] text-bv-text-muted">
-            Including work with Hierarchy Media and Sabai Glampground — operational systems for
-            marketing and hospitality businesses that run on speed of response.
+            Including work with Hierarchy Media and Sabai Glampground: operational systems for
+            marketing and hospitality businesses.
           </p>
         </Reveal>
       </div>

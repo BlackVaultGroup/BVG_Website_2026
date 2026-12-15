@@ -421,7 +421,7 @@ export function ScheduleCallModal({ open, onOpenChange }: ScheduleCallModalProps
                     margin: 0,
                   }}
                 >
-                  We take on five new builds per month. Availability is confirmed on your call.
+                  We take on a small number of builds at a time. Availability is confirmed on your call.
                 </p>
               </div>
             </form>

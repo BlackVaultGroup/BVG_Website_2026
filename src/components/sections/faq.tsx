@@ -61,15 +61,8 @@ export function FAQ() {
               <h3 className="mb-6 font-display text-2xl font-normal leading-[1.2] tracking-[-0.01em] text-bv-text-primary">
                 If we don&apos;t hit the metrics, we stay until we do.
               </h3>
-              <p className="mb-10 font-body text-[0.9375rem] font-light leading-[1.75] text-bv-text-secondary">
+              <p className="font-body text-[0.9375rem] font-light leading-[1.75] text-bv-text-secondary">
                 Every engagement begins with clearly defined success criteria. We don&apos;t walk away at deployment, we stay engaged until the outcomes we agreed upon are realized.
-              </p>
-              <div className="mb-10 h-px w-10 bg-bv-accent" />
-              <p className="mb-2 font-display text-[2rem] font-normal leading-none text-bv-accent">
-                100%
-              </p>
-              <p className="font-body text-[0.8125rem] font-light text-bv-text-muted">
-                Milestone completion rate across all engagements
               </p>
             </div>
           </Reveal>
