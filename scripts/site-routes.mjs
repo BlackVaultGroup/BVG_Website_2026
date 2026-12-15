@@ -18,8 +18,8 @@ export const ROUTES = [
   { path: "/articles/ai-consulting-cost-small-business", modified: "2026-08-19" },
   { path: "/articles/what-an-ai-consultant-should-deliver", modified: "2026-08-19" },
   { path: "/articles/ai-consultant-vs-in-house", modified: "2026-08-19" },
-  { path: "/privacy-policy", modified: "2026-08-19" },
-  { path: "/terms-of-service", modified: "2026-08-19" },
+  { path: "/privacy-policy", modified: "2026-12-15" },
+  { path: "/terms-of-service", modified: "2026-12-15" },
 ]
 
 export const REDIRECTS = [

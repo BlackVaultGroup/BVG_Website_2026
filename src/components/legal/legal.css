@@ -1,0 +1,17 @@
+/* Privacy policy and terms. Base styles come from home.css. */
+.bv-legal {
+  padding: 170px 0 120px;
+  header { margin-bottom: 64px; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+  header p { margin-top: 14px; color: #DDB987; }
+  section { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 64px; padding: 34px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.35rem; line-height: 1.3; }
+  section p { max-width: 68ch; color: var(--si); overflow-wrap: anywhere; }
+  section p + p { margin-top: 18px; }
+
+  @media (max-width: 860px) {
+    padding: 130px 0 76px;
+    header { margin-bottom: 44px; }
+    section { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  }
+}

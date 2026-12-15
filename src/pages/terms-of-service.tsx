@@ -1,14 +1,10 @@
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/sections/footer"
-import { PageSEO } from "@/components/page-seo"
-import { JsonLd } from "@/components/json-ld"
-import { buildWebPageSchema } from "@/lib/schema"
+import { LegalPage } from "@/components/legal/legal-page"
 
 const SECTIONS: { h: string; body: string[] }[] = [
   {
     h: "Acceptance of These Terms",
     body: [
-      'By accessing blackvaultgroup.com (the \u201cSite\u201d), you agree to these Terms of Service. If you do not agree, please do not use the Site. BlackVault Group LLC (\u201cBlackVault Group,\u201d \u201cwe,\u201d \u201cus\u201d) may update these terms from time to time; continued use of the Site after changes are posted constitutes acceptance.',
+      'By accessing blackvaultgroupllc.com (the \u201cSite\u201d), you agree to these Terms of Service. If you do not agree, please do not use the Site. BlackVault Group LLC (\u201cBlackVault Group,\u201d \u201cwe,\u201d \u201cus\u201d) may update these terms from time to time; continued use of the Site after changes are posted constitutes acceptance.',
     ],
   },
   {
@@ -63,83 +59,13 @@ const SECTIONS: { h: string; body: string[] }[] = [
 
 export function TermsOfServicePage() {
   return (
-    <>
-      <PageSEO
-        title="Terms of Service | BlackVault Group LLC"
-        description="Review the terms that govern use of the BlackVault Group LLC website and its general informational content."
-        canonicalPath="/terms-of-service"
-      />
-      <JsonLd schema={buildWebPageSchema({ name: "Terms of Service", description: "Terms governing use of the BlackVault Group LLC website.", url: "/terms-of-service" })} />
-      <Navigation />
-      <main style={{ minHeight: "100vh", backgroundColor: "#0C0A08", paddingTop: "72px" }}>
-        <div style={{ maxWidth: "860px", margin: "0 auto", padding: "clamp(4rem, 8vw, 6rem) 1.5rem clamp(4rem, 8vw, 7rem)" }}>
-          <h1
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-              fontSize: "clamp(2.25rem, 4.5vw, 3.25rem)",
-              fontWeight: 400,
-              color: "#F2EDE6",
-              textAlign: "center",
-              margin: 0,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Terms of Service
-          </h1>
-          <p
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "0.8125rem",
-              fontWeight: 300,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#8A7E6E",
-              textAlign: "center",
-              margin: 0,
-              marginBottom: "clamp(2.5rem, 5vw, 4rem)",
-            }}
-          >
-            Effective July 5, 2026
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "2.25rem" }}>
-            {SECTIONS.map((s) => (
-              <div key={s.h}>
-                <h2
-                  style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: "1rem",
-                    fontWeight: 500,
-                    letterSpacing: "0.06em",
-                    color: "#F2EDE6",
-                    margin: 0,
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  {s.h}
-                </h2>
-                {s.body.map((p, i) => (
-                  <p
-                    key={i}
-                    style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontSize: "0.9375rem",
-                      fontWeight: 300,
-                      lineHeight: 1.8,
-                      color: "#B5AA9A",
-                      margin: 0,
-                      marginBottom: i < s.body.length - 1 ? "0.75rem" : 0,
-                    }}
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <LegalPage
+      name="Terms of Service"
+      path="/terms-of-service"
+      description="Review the terms that govern use of the BlackVault Group LLC website and its general informational content."
+      schemaDescription="Terms governing use of the BlackVault Group LLC website."
+      effective="Effective July 5, 2026"
+      sections={SECTIONS}
+    />
   )
 }

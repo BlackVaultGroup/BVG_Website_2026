@@ -1,14 +1,10 @@
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/sections/footer"
-import { PageSEO } from "@/components/page-seo"
-import { JsonLd } from "@/components/json-ld"
-import { buildWebPageSchema } from "@/lib/schema"
+import { LegalPage } from "@/components/legal/legal-page"
 
 const SECTIONS: { h: string; body: string[] }[] = [
   {
     h: "Who We Are",
     body: [
-      'BlackVault Group LLC (\u201cBlackVault Group,\u201d \u201cwe,\u201d \u201cus\u201d) operates blackvaultgroup.com. We design and deploy operational AI systems for small and mid-size businesses. This policy explains what information we collect through this website, how we use it, and the choices you have.',
+      'BlackVault Group LLC (\u201cBlackVault Group,\u201d \u201cwe,\u201d \u201cus\u201d) operates blackvaultgroupllc.com. We design and deploy operational AI systems for small and mid-size businesses. This policy explains what information we collect through this website, how we use it, and the choices you have.',
     ],
   },
   {
@@ -71,83 +67,13 @@ const SECTIONS: { h: string; body: string[] }[] = [
 
 export function PrivacyPolicyPage() {
   return (
-    <>
-      <PageSEO
-        title="Privacy Policy | BlackVault Group LLC"
-        description="Read how BlackVault Group LLC describes website inquiries, scheduling information, service providers, data handling, and privacy choices."
-        canonicalPath="/privacy-policy"
-      />
-      <JsonLd schema={buildWebPageSchema({ name: "Privacy Policy", description: "BlackVault Group LLC website privacy information.", url: "/privacy-policy" })} />
-      <Navigation />
-      <main style={{ minHeight: "100vh", backgroundColor: "#0C0A08", paddingTop: "72px" }}>
-        <div style={{ maxWidth: "860px", margin: "0 auto", padding: "clamp(4rem, 8vw, 6rem) 1.5rem clamp(4rem, 8vw, 7rem)" }}>
-          <h1
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-              fontSize: "clamp(2.25rem, 4.5vw, 3.25rem)",
-              fontWeight: 400,
-              color: "#F2EDE6",
-              textAlign: "center",
-              margin: 0,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Privacy Policy
-          </h1>
-          <p
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "0.8125rem",
-              fontWeight: 300,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#8A7E6E",
-              textAlign: "center",
-              margin: 0,
-              marginBottom: "clamp(2.5rem, 5vw, 4rem)",
-            }}
-          >
-            Effective August 19, 2026
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "2.25rem" }}>
-            {SECTIONS.map((s) => (
-              <div key={s.h}>
-                <h2
-                  style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: "1rem",
-                    fontWeight: 500,
-                    letterSpacing: "0.06em",
-                    color: "#F2EDE6",
-                    margin: 0,
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  {s.h}
-                </h2>
-                {s.body.map((p, i) => (
-                  <p
-                    key={i}
-                    style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontSize: "0.9375rem",
-                      fontWeight: 300,
-                      lineHeight: 1.8,
-                      color: "#B5AA9A",
-                      margin: 0,
-                      marginBottom: i < s.body.length - 1 ? "0.75rem" : 0,
-                    }}
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <LegalPage
+      name="Privacy Policy"
+      path="/privacy-policy"
+      description="Read how BlackVault Group LLC describes website inquiries, scheduling information, service providers, data handling, and privacy choices."
+      schemaDescription="BlackVault Group LLC website privacy information."
+      effective="Effective August 19, 2026"
+      sections={SECTIONS}
+    />
   )
 }
