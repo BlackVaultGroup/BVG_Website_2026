@@ -90,7 +90,7 @@ export const ARTICLES: Article[] = [
         ],
       },
     ],
-    relatedServices: [{ label: "Operational AI Systems", path: "/operational-ai-systems" }, { label: "Workflow Automation", path: "/intelligent-workflows" }],
+    relatedServices: [{ label: "CRMs", path: "/operational-ai-systems" }, { label: "Workflow Automation", path: "/intelligent-workflows" }],
   },
   {
     slug: "where-to-start-with-ai-automation",
@@ -193,7 +193,7 @@ export const ARTICLES: Article[] = [
       { heading: "Hidden costs and ownership questions", paragraphs: ["Include your staff's time, data cleanup, software minimums, usage growth, exception handling, and future changes to connected systems. Confirm that you know who owns the accounts, code, instructions, documentation, and data created during the project."] },
       { heading: "When to delay spending", paragraphs: ["Delay the project when the process changes every week, nobody owns the result, required data is missing, or success cannot be measured. First check whether a clearer policy, a standard software feature, or a simpler automation can solve the problem."] },
     ],
-    relatedServices: [{ label: "AI Strategy Consulting", path: "/executive-ai-strategy" }, { label: "Operational AI Systems", path: "/operational-ai-systems" }],
+    relatedServices: [{ label: "AI Strategy Consulting", path: "/executive-ai-strategy" }, { label: "CRMs", path: "/operational-ai-systems" }],
   },
   {
     slug: "what-an-ai-consultant-should-deliver",

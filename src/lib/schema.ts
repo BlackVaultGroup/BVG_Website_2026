@@ -10,7 +10,7 @@ export const organizationSchema = {
   alternateName: "BlackVault Group",
   url: BASE_URL,
   description:
-    "BlackVault Group LLC designs and deploys operational AI systems for small and mid-sized businesses. We specialize in workflow automation, lead follow-up automation, voice AI, and executive AI strategy.",
+    "BlackVault Group LLC is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how each business works.",
   foundingLocation: {
     "@type": "Place",
     name: "Hampton Roads, Virginia",
@@ -21,6 +21,7 @@ export const organizationSchema = {
   },
   knowsAbout: [
     "CRM Setup and Custom CRMs",
+    "Website Design",
     "Workflow Automation",
     "Business Process Automation",
     "AI Integration",

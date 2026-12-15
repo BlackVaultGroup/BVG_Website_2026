@@ -1,86 +1,66 @@
-import { ServicePageLayout, type ServicePageContent } from "@/components/service-page-layout"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/sections/footer"
-import { PageSEO } from "@/components/page-seo"
-import { JsonLd } from "@/components/json-ld"
-import { organizationSchema, buildServiceSchema, buildWebPageSchema, buildBreadcrumbSchema } from "@/lib/schema"
+import { AutomationFlow } from "@/components/service/demos/automation-flow"
+import { ServicePage, type ServicePageData } from "@/components/service/service-page"
 
-const pageSchemas = [
-  organizationSchema,
-  buildServiceSchema({
-    name: "Intelligent Workflows",
-    description:
-      "AI workflow automation and business process automation for repeated work, delayed handoffs, and manual updates. We map your process, build the right logic, and keep people in control of important decisions.",
-    url: "/intelligent-workflows",
-    serviceType: "Business Process Automation",
-  }),
-  buildWebPageSchema({
-    name: "Intelligent Workflows | BlackVault Group",
-    description:
-      "Build practical workflow automation around the way your business works. Improve repeated tasks, routing, updates, and handoffs without adding tools that your team cannot manage.",
-    url: "/intelligent-workflows",
-    breadcrumb: [
-      { name: "Home", url: "/" },
-      { name: "Intelligent Workflows", url: "/intelligent-workflows" },
+const data: ServicePageData = {
+  service: "automations",
+  seo: {
+    title: "Business Automation for Small Business | BlackVault Group",
+    description: "We connect the tools you use and automate repeated work, handoffs and updates, with a person in charge of the decisions that matter.",
+    serviceName: "Business Process Automation",
+    serviceType: "Workflow Automation",
+  },
+  hero: {
+    title: "Stop typing the same thing twice.",
+    sub: "We connect the tools you use, so information moves by itself and your team handles the parts that need a person.",
+    image: "/home/process.webp",
+  },
+  choices: {
+    title: "Simple rules, or AI where it helps",
+    intro: "Plenty of work only needs a clear rule. We use AI when the job involves reading, sorting or writing something.",
+    items: [
+      {
+        title: "Connected tools",
+        desc: "For work that follows the same steps every time.",
+        points: ["Copying details from one tool to another", "Sending reminders and confirmations", "Creating invoices, tasks or folders", "Telling the right person when something changes"],
+        image: "/home/automations.webp",
+      },
+      {
+        title: "AI-assisted work",
+        desc: "For work where someone has to read it first.",
+        points: ["Sorting emails and requests", "Pulling details out of documents", "Drafting replies for someone to approve", "Summing up long notes or calls"],
+        image: "/home/ai-agents.webp",
+      },
     ],
-  }),
-  buildBreadcrumbSchema([
-    { name: "Home", url: "/" },
-    { name: "Intelligent Workflows", url: "/intelligent-workflows" },
-  ]),
-]
-
-const content: ServicePageContent = {
-  eyebrow: "INTELLIGENT WORKFLOWS",
-  headlineLine1: "Work that runs",
-  headlineLine2: "itself.",
-  subtext: "Business automation and custom AI systems for repeated work, clear handoffs, and better operational follow-through.",
-  paragraphs: [
-    "Most operational drag does not come from a lack of tools. It comes from how work moves between them: approval chains that stall, data that is entered more than once, and routine decisions that take attention away from customers and higher-value work.",
-    "We map the handoffs, triggers, and decision points in a workflow before we build anything. Then we decide whether a clearer rule, standard workflow automation, or an AI-assisted system will help. Important decisions and unusual cases should always have a clear human review point.",
-    "We build for durability. Your team should understand what the workflow does, who owns it, how it is measured, and how to handle an exception. That is how operational automation stays useful as your business changes.",
+    note: "If a better process would fix it without any software, we'll say so.",
+  },
+  demo: <AutomationFlow />,
+  layout: { choices: "rows" },
+  included: {
+    title: "What you get",
+    image: "/home/leverage.webp",
+    items: [
+      { title: "A map of the work", desc: "Every step, handoff and delay in the process, drawn out so you can see it." },
+      { title: "Clear rules", desc: "What happens on its own, what waits for a person and who that person is." },
+      { title: "A working automation", desc: "Built on the tools you have and tested with real cases before you rely on it." },
+      { title: "A way to see it working", desc: "A record of what ran, and an alert when something doesn't." },
+      { title: "An owner on your team", desc: "Someone who knows how it works, with notes on what to do when it stops." },
+    ],
+  },
+  faq: [
+    { q: "Where should we start?", a: "With something your team does often, the same way each time, and would be glad to stop doing. One working automation teaches you more than a big plan." },
+    { q: "Do we need to change the tools we use?", a: "Usually not. Most business tools can be connected. If one can't, we'll tell you before you pay for anything built on it." },
+    { q: "What happens when something breaks?", a: "Tools change and steps fail, so we plan for it. The automation tells someone, keeps the details and can be picked up by hand." },
+    { q: "Does it replace people?", a: "It replaces copying, chasing and reminding. The decisions, the exceptions and the customer relationships stay with your team." },
+    { q: "What does it cost?", a: "It depends on how many tools and steps are involved. You get a written scope and price before any work begins, including any software fees we know about." },
   ],
-  leftCaption: "Process mapping and bottleneck analysis",
-  rightCaption: "Automation architecture and deployment",
-  leftImage: "/automation-process.webp",
-  rightImage: "/automation-architecture.webp",
-  heroImage: "/hero-workflow-automation.webp",
-  includedItems: [
-    {
-      title: "Workflow Mapping",
-      description: "A complete diagram of your current processes showing every step, handoff, decision point, and delay that costs your operation time or money.",
-    },
-    {
-      title: "Decision Logic Design",
-      description: "We translate repeated decisions into clear logic, with human review and escalation where judgment is still needed.",
-    },
-    {
-      title: "Automation Build",
-      description: "We build practical workflow automation around your current tools, so your team receives a system they can use and manage.",
-    },
-    {
-      title: "Monitoring and Iteration",
-      description: "After deployment we track performance, identify gaps, and refine systems as your operational needs evolve.",
-    },
-  ],
-  ctaHeadline: "Make repeated work easier to run.",
-  ctaSubtext: "Start with the process that costs your team the most time or creates the most delay.",
+  related: ["crm", "followUp", "agents"],
+  cta: {
+    title: "Tell us the task your team dreads.",
+    sub: "Start with the one that takes the most time or causes the most delay.",
+    image: "/home/demo-vault.webp",
+  },
 }
 
 export function IntelligentWorkflowsPage() {
-  return (
-    <>
-      <PageSEO
-        title="AI Workflow Automation for Business | BlackVault Group"
-        description="Improve repeated work, handoffs, and manual updates with practical AI workflow automation and business process automation built around your team."
-        canonicalPath="/intelligent-workflows"
-      />
-      <JsonLd schema={pageSchemas} />
-      <Navigation />
-      <div style={{ paddingTop: "72px" }}>
-        <ServicePageLayout content={content} />
-        <Footer />
-      </div>
-    </>
-  )
+  return <ServicePage data={data} />
 }

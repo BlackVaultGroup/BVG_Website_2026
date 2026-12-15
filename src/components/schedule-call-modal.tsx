@@ -25,11 +25,11 @@ type Step = "form" | "booking" | "bot-success"
 
 const INQUIRY_OPTIONS = [
   { value: "operational-ai-systems", label: "CRM Setup or Custom CRM" },
-  { value: "lead-follow-up-automation", label: "Lead Follow-Up Automation" },
-  { value: "intelligent-workflows", label: "Intelligent Workflows" },
-  { value: "voice-ai-systems", label: "Voice AI Systems" },
-  { value: "executive-ai-strategy", label: "Executive AI Strategy" },
-  { value: "general", label: "General Inquiry" },
+  { value: "lead-follow-up-automation", label: "Lead Follow-Up" },
+  { value: "intelligent-workflows", label: "Automations" },
+  { value: "voice-ai-systems", label: "AI Agents" },
+  { value: "executive-ai-strategy", label: "Strategy" },
+  { value: "general", label: "Website or something else" },
 ]
 
 const inputStyle: React.CSSProperties = {

@@ -1,419 +1,143 @@
-import { useEffect, useRef, useState } from "react"
-import { Footer } from "@/components/sections/footer"
+import { Check } from "lucide-react"
+import { BookButton } from "@/components/book-button"
+import { JsonLd } from "@/components/json-ld"
 import { Navigation } from "@/components/navigation"
 import { PageSEO } from "@/components/page-seo"
-import { JsonLd } from "@/components/json-ld"
-import { organizationSchema, buildWebPageSchema, buildBreadcrumbSchema } from "@/lib/schema"
-import { useScheduleCall } from "@/components/schedule-call-provider"
+import { Footer } from "@/components/sections/footer"
+import { ServiceCards } from "@/components/service/service-cards"
+import { ServiceFaq } from "@/components/service/service-faq"
+import { organizationSchema, buildBreadcrumbSchema, buildFAQPageSchema, buildWebPageSchema } from "@/lib/schema"
+import "@/components/home/home.css"
+import "@/components/service/service.css"
 
-const howItWorksSchemas = [
-  organizationSchema,
-  buildWebPageSchema({
-    name: "How BlackVault Group Works — Process and Methodology",
-    description:
-      "BlackVault Group begins every engagement with an operational audit before recommending anything. Learn how we assess, design, build, and deploy AI systems for founders and operators.",
-    url: "/how-it-works",
-    breadcrumb: [
-      { name: "Home", url: "/" },
-      { name: "How It Works", url: "/how-it-works" },
-    ],
-  }),
-  buildBreadcrumbSchema([
-    { name: "Home", url: "/" },
-    { name: "How It Works", url: "/how-it-works" },
-  ]),
+const URL_PATH = "/how-it-works"
+const TITLE = "How We Work: Audit, Design, Build, Run | BlackVault Group"
+const DESCRIPTION =
+  "How a project with BlackVault Group runs, from the first call to handover: what we do at each step, what we need from you and what you get."
+
+const STEPS = [
+  {
+    title: "Audit",
+    desc: "We learn how the work gets done today. We talk to the people who do it, look at the tools you use and find where leads, time and information get lost.",
+    need: "A few conversations and a look at your tools",
+    get: "A plain list of what's slowing you down and what's worth fixing",
+  },
+  {
+    title: "Design",
+    desc: "We pick the right fix, which may be simpler than you expected. You see what we'd build, what it connects to and what it will cost before you commit.",
+    need: "Decisions on what matters most, and a person to own it",
+    get: "A written scope, a price and an agreed definition of done",
+  },
+  {
+    title: "Build",
+    desc: "We build in stages and show you as we go, so you can change course early. Then we test it with your team on real work.",
+    need: "Access to the tools involved, and honest feedback",
+    get: "A working system, tested before you depend on it",
+  },
+  {
+    title: "Run",
+    desc: "We train your team, hand over the notes and make sure someone knows what to do when something changes. We can stay on to improve it, if you want us to.",
+    need: "Time for your team to learn it",
+    get: "Training, documentation and control of your own accounts",
+  },
 ]
 
-function useInView(ref: React.RefObject<Element | null>, threshold = 0.15) {
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true) },
-      { threshold }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [ref, threshold])
-  return inView
-}
+const FAQ = [
+  { q: "What happens on the first call?", a: "You tell us how things work today and what's bothering you. We ask questions and say whether we think we can help. You don't need to prepare anything." },
+  { q: "How long does a project take?", a: "It depends on what we're building, how many tools are involved and how quickly decisions get made. We give you a schedule after the audit, because any date before that would be a guess." },
+  { q: "How do you handle our data and passwords?", a: "We ask only for the access the work needs. You keep ownership of your accounts, and we write down who has access to what." },
+  { q: "Do you work with businesses outside Virginia and Arizona?", a: "Yes. Our team works from Norfolk, Virginia and the Phoenix, Arizona area, and works with businesses across the U.S. remotely." },
+  { q: "What if we only need advice?", a: "That's fine. The audit and plan can stand on their own, and you can take them to anyone you like." },
+]
 
-function RevealSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref)
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateY(0)" : "translateY(32px)",
-        transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  )
-}
+const breadcrumb = [{ name: "Home", url: "/" }, { name: "How It Works", url: URL_PATH }]
 
-const SERVICES = [
-  {
-    eyebrow: "STRATEGY",
-    heading: "AI Strategy & Roadmapping",
-    body: "If you are looking to understand where AI actually fits in your business, this is where we start. We audit your workflows, revenue gaps, and operational structure before recommending anything. Every engagement begins with a precise diagnosis, not a pitch.",
-    cta: "Book a call",
-    image: "/ai-strategy.webp",
-    imageLeft: true,
-  },
-  {
-    eyebrow: "AUTOMATION",
-    heading: "Workflow Automation Architecture",
-    body: "For operators spending time on work that shouldn't require human attention, we design the system that removes it. We map your existing processes, identify what can be automated, and build the architecture to make it permanent.",
-    cta: "See How We Work",
-    image: "/workflow-automation.webp",
-    imageLeft: false,
-  },
-  {
-    eyebrow: "INTEGRATION",
-    heading: "Custom AI Integration",
-    body: "Off-the-shelf AI tools are built for the average business. If your operation has specific needs, we build solutions that fit exactly and integrate cleanly with your existing stack without disruption.",
-    cta: "Learn More",
-    image: "/custom-integration.webp",
-    imageLeft: true,
-  },
-  {
-    eyebrow: "ADVISORY",
-    heading: "Executive AI Advisory",
-    body: "For founders and executives who need a strategic partner rather than a vendor, we work directly alongside your leadership. We help you make AI decisions with confidence and stay ahead of what's coming.",
-    cta: "Start a Conversation",
-    image: "/executive-advisory.webp",
-    imageLeft: false,
-  },
+const schemas = [
+  organizationSchema,
+  buildWebPageSchema({ name: TITLE, description: DESCRIPTION, url: URL_PATH, breadcrumb }),
+  buildBreadcrumbSchema(breadcrumb),
+  buildFAQPageSchema(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
 ]
 
 export function HowItWorksPage() {
-  const { openModal } = useScheduleCall()
-  const heroRef = useRef<HTMLDivElement>(null)
-  const heroInView = useInView(heroRef, 0.1)
-
   return (
     <>
-      <PageSEO
-        title="How Our AI Automation Process Works | BlackVault Group"
-        description="See how BlackVault assesses operations, identifies worthwhile automation opportunities, designs systems, tests them, and prepares teams for ownership."
-        canonicalPath="/how-it-works"
-      />
-      <JsonLd schema={howItWorksSchemas} />
+      <PageSEO title={TITLE} description={DESCRIPTION} canonicalPath={URL_PATH} />
+      <JsonLd schema={schemas} />
       <Navigation />
-      <main style={{ minHeight: "100vh", backgroundColor: "#0F0F0F", color: "#fff" }}>
+      <main className="bv-home bv-service">
+        <section className="shero">
+          <img src="/services/process-hero.webp" alt="" width="1408" height="768" fetchPriority="high" />
+          <div className="wrap">
+            <h1>We start with your business, not the tool.</h1>
+            <p>Four steps, from the first look to a system your team runs. You know what happens next, and what it costs, before each part begins.</p>
+            <div className="acts">
+              <BookButton />
+              <a className="btn ghost" href="#steps">See the steps</a>
+            </div>
+          </div>
+        </section>
 
-      <div
-        ref={heroRef}
-        style={{
-          position: "relative",
-          width: "100%",
-          paddingTop: "calc(72px + clamp(5rem, 12vw, 10rem))",
-          paddingBottom: "clamp(5rem, 12vw, 10rem)",
-          paddingLeft: "2rem",
-          paddingRight: "2rem",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          textAlign: "center",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
-          overflow: "hidden",
-          opacity: heroInView ? 1 : 0,
-          transform: heroInView ? "translateY(0)" : "translateY(32px)",
-          transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)",
-        }}
-      >
-        <img
-          src="/how-it-works-hero.webp"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          width="1400"
-          height="840"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center",
-            opacity: 0.35,
-            pointerEvents: "none",
-            zIndex: 0,
-          }}
-        />
-        <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <p
-          style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: "0.75rem",
-            fontWeight: 500,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "#C4B19C",
-            marginBottom: "1.5rem",
-          }}
-        >
-          How it Works
-        </p>
-        <h1
-          style={{
-            fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-            fontSize: "clamp(3rem, 8vw, 6rem)",
-            fontWeight: 300,
-            lineHeight: 1,
-            color: "#fff",
-            marginBottom: "0.5rem",
-            letterSpacing: "-0.01em",
-          }}
-        >
-          We don't sell AI.
-        </h1>
-        <p
-          style={{
-            fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-            fontSize: "clamp(2rem, 5vw, 4rem)",
-            fontWeight: 300,
-            fontStyle: "italic",
-            lineHeight: 1.1,
-            color: "#C4B19C",
-            letterSpacing: "-0.01em",
-          }}
-        >
-          We architect outcomes.
-        </p>
-        </div>
-      </div>
+        <section className="steps" id="steps">
+          <div className="wrap">
+            <div className="side">
+              <h2>From first look to handover</h2>
+              <p className="intro">Small jobs move through these quickly. Bigger ones take longer, but the order stays the same.</p>
+              <img src="/services/strategy-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async" />
+            </div>
+            <ol>
+              {STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                    <dl>
+                      <div><dt>We need from you</dt><dd>{step.need}</dd></div>
+                      <div><dt>You get</dt><dd>{step.get}</dd></div>
+                    </dl>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-      <RevealSection>
-        <div
-          style={{
-            maxWidth: "800px",
-            margin: "0 auto",
-            padding: "clamp(3rem, 6vw, 5rem) 2rem",
-            textAlign: "center",
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "clamp(1rem, 1.6vw, 1.125rem)",
-              fontWeight: 300,
-              lineHeight: 1.85,
-              color: "#A1A1AA",
-              marginBottom: "1.5rem",
-            }}
-          >
-            Most businesses already know they need AI. What they don't have is a firm that understands their operation well enough to implement it without breaking what already works.
-          </p>
-          <p
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "clamp(1rem, 1.6vw, 1.125rem)",
-              fontWeight: 300,
-              lineHeight: 1.85,
-              color: "#A1A1AA",
-            }}
-          >
-            Black Vault Group works alongside operators and executives to identify where AI creates real leverage, then builds, integrates, and deploys it. No bloated retainers. No generic tools. No wasted motion.
-          </p>
-        </div>
-      </RevealSection>
+        <section className="straight">
+          <div className="wrap">
+            <div>
+              <h2>When we'd tell you to wait</h2>
+              <ul>
+                <li><Check size={18} aria-hidden="true" />The process itself isn't clear yet</li>
+                <li><Check size={18} aria-hidden="true" />Nobody on your side can own it</li>
+                <li><Check size={18} aria-hidden="true" />The information it needs doesn't exist</li>
+                <li><Check size={18} aria-hidden="true" />A simpler change would fix it</li>
+              </ul>
+            </div>
+            <div>
+              <h2>What's yours at the end</h2>
+              <ul>
+                <li><Check size={18} aria-hidden="true" />Your accounts, in your name</li>
+                <li><Check size={18} aria-hidden="true" />Your data, where you can reach it</li>
+                <li><Check size={18} aria-hidden="true" />Notes on how everything works</li>
+                <li><Check size={18} aria-hidden="true" />A team that knows how to use it</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-      <ServicesGrid />
+        <ServiceFaq items={FAQ} />
+        <ServiceCards title="What we can build" services={["crm", "websites", "automations", "followUp", "agents", "strategy"]} />
 
-      <RevealSection>
-        <div
-          style={{
-            backgroundColor: "#1A1A1A",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
-            padding: "clamp(4rem, 8vw, 7rem) 2rem",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-              fontSize: "clamp(2rem, 4vw, 3.5rem)",
-              fontWeight: 300,
-              lineHeight: 1.1,
-              color: "#fff",
-              marginBottom: "1rem",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            Ready to architect your advantage?
-          </h2>
-          <p
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "1rem",
-              fontWeight: 300,
-              color: "#A1A1AA",
-              marginBottom: "2.5rem",
-            }}
-          >
-            We take on a limited number of engagements each quarter.
-          </p>
-          <button
-            onClick={openModal}
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              color: "#0F0F0F",
-              backgroundColor: "#C4B19C",
-              border: "none",
-              borderRadius: "2px",
-              padding: "1.00625rem 2.875rem",
-              cursor: "pointer",
-              transition: "opacity 0.2s, transform 0.2s",
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.opacity = "0.88" }}
-            onMouseLeave={(e) => { e.currentTarget.style.opacity = "1" }}
-          >
-            Book a call
-          </button>
-        </div>
-      </RevealSection>
-
+        <section className="cta" style={{ "--cta-image": "url(/home/harbor.webp)" } as React.CSSProperties}>
+          <div className="wrap">
+            <h2>Step one is a conversation.</h2>
+            <p>Tell us how things run today. We'll tell you where we'd look first.</p>
+            <div className="acts"><BookButton /></div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
-  )
-}
-
-function ServicesGrid() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, 0.05)
-
-  return (
-    <div
-      ref={ref}
-      style={{
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateY(0)" : "translateY(32px)",
-        transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)",
-      }}
-    >
-      <div
-        className="grid grid-cols-1 gap-8 sm:grid-cols-2"
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "clamp(3rem, 6vw, 5rem) 1.25rem",
-        }}
-      >
-        {SERVICES.map((service) => (
-          <ServiceCard key={service.eyebrow} service={service} />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ServiceCard({ service }: { service: typeof SERVICES[0] }) {
-  const { openModal } = useScheduleCall()
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <img
-        src={service.image}
-        alt={service.heading}
-        loading="lazy"
-        decoding="async"
-        width="600"
-        height="450"
-        style={{
-          width: "100%",
-          aspectRatio: "4/3",
-          objectFit: "cover",
-          display: "block",
-          marginBottom: "1.3125rem",
-        }}
-      />
-
-      <p
-        style={{
-          fontFamily: "'Outfit', sans-serif",
-          fontSize: "0.7rem",
-          fontWeight: 500,
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-          color: "#C4B19C",
-          marginBottom: "0.45rem",
-        }}
-      >
-        {service.eyebrow}
-      </p>
-
-      <h3
-        style={{
-          fontFamily: "'Cormorant Garamond', 'Bodoni Moda', serif",
-          fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
-          fontWeight: 300,
-          lineHeight: 1.15,
-          color: "#fff",
-          marginBottom: "0.75rem",
-          letterSpacing: "-0.01em",
-        }}
-      >
-        {service.heading}
-      </h3>
-
-      <p
-        style={{
-          fontFamily: "'Outfit', sans-serif",
-          fontSize: "0.9375rem",
-          fontWeight: 300,
-          lineHeight: 1.8,
-          color: "#A1A1AA",
-          marginBottom: "1.3125rem",
-          flexGrow: 1,
-        }}
-      >
-        {service.body}
-      </p>
-
-      <button
-        onClick={openModal}
-        style={{
-          fontFamily: "'Outfit', sans-serif",
-          fontSize: "0.8125rem",
-          fontWeight: 500,
-          letterSpacing: "0.06em",
-          color: "#0F0F0F",
-          backgroundColor: "#C4B19C",
-          border: "none",
-          display: "inline-block",
-          textAlign: "center",
-          padding: "0.875rem 1.25rem",
-          minWidth: "84.5px",
-          borderRadius: "2px",
-          cursor: "pointer",
-          transition: "opacity 0.2s",
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.opacity = "0.85" }}
-        onMouseLeave={(e) => { e.currentTarget.style.opacity = "1" }}
-      >
-        {service.cta}
-      </button>
-    </div>
   )
 }

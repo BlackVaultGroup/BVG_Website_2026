@@ -11,8 +11,8 @@ import { NotFoundPage } from "@/pages/not-found"
 const SERVICE_LINKS = [
   { label: "CRM Setup and Custom CRMs", path: "/operational-ai-systems" },
   { label: "Lead Follow-Up Automation", path: "/lead-follow-up-automation" },
-  { label: "Intelligent Workflows", path: "/intelligent-workflows" },
-  { label: "Voice AI Systems", path: "/voice-ai-systems" },
+  { label: "Automations", path: "/intelligent-workflows" },
+  { label: "AI Agents", path: "/voice-ai-systems" },
 ]
 
 const HAMPTON_ROADS_IMAGES = {

@@ -6,6 +6,7 @@ Practical AI consulting and automation for small and mid-sized businesses. Based
 - [Home](https://blackvaultgroupllc.com/)
 - [how-it-works](https://blackvaultgroupllc.com/how-it-works)
 - [operational-ai-systems](https://blackvaultgroupllc.com/operational-ai-systems)
+- [website-design](https://blackvaultgroupllc.com/website-design)
 - [lead-follow-up-automation](https://blackvaultgroupllc.com/lead-follow-up-automation)
 - [intelligent-workflows](https://blackvaultgroupllc.com/intelligent-workflows)
 - [voice-ai-systems](https://blackvaultgroupllc.com/voice-ai-systems)

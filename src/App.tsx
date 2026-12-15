@@ -7,6 +7,7 @@ import { PageSEO } from "@/components/page-seo"
 import { JsonLd } from "@/components/json-ld"
 import { organizationSchema, websiteSchema, buildWebPageSchema, buildFAQSchema } from "@/lib/schema"
 import { HowItWorksPage } from "@/pages/how-it-works"
+import { WebsiteDesignPage } from "@/pages/website-design"
 import { OperationalAISystemsPage } from "@/pages/operational-ai-systems"
 import { ClientResponseInfrastructurePage } from "@/pages/client-response-infrastructure"
 import { IntelligentWorkflowsPage } from "@/pages/intelligent-workflows"
@@ -92,6 +93,7 @@ export function AppRoutes() {
             </Suspense>
           }
         />
+        <Route path="/website-design" element={<Suspense fallback={<PageLoader />}><WebsiteDesignPage /></Suspense>} />
         <Route
           path="/lead-follow-up-automation"
           element={

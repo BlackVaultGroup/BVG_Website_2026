@@ -1,15 +1,10 @@
 import { useState, useEffect, useRef } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import { SERVICE_LINKS } from "@/content/service-links"
 import { cn } from "@/lib/utils"
 import { useScheduleCall } from "@/components/schedule-call-provider"
 
-const SERVICE_DROPDOWN_ITEMS = [
-  { label: "CRMs", path: "/operational-ai-systems" },
-  { label: "Lead Follow-Up Automation", path: "/lead-follow-up-automation" },
-  { label: "Intelligent Workflows", path: "/intelligent-workflows" },
-  { label: "Voice AI Systems", path: "/voice-ai-systems" },
-  { label: "Executive AI Strategy", path: "/executive-ai-strategy" },
-]
+const SERVICE_DROPDOWN_ITEMS = Object.values(SERVICE_LINKS)
 
 function ServicesDropdown() {
   const navigate = useNavigate()

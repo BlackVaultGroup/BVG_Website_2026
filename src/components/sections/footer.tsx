@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { SERVICE_LINKS } from "@/content/service-links"
 import { Separator } from "@/components/ui/separator"
 
 const NAV_LINKS = [
@@ -9,13 +10,7 @@ const NAV_LINKS = [
   { label: "Contact", href: "/#contact", internal: false },
 ]
 
-const SERVICE_LINKS = [
-  { label: "CRMs", path: "/operational-ai-systems" },
-  { label: "Lead Follow-Up Automation", path: "/lead-follow-up-automation" },
-  { label: "Intelligent Workflows", path: "/intelligent-workflows" },
-  { label: "Voice AI Systems", path: "/voice-ai-systems" },
-  { label: "Executive AI Strategy", path: "/executive-ai-strategy" },
-]
+const SERVICE_ITEMS = Object.values(SERVICE_LINKS)
 
 export function Footer() {
   return (
@@ -73,7 +68,7 @@ export function Footer() {
               Services
             </h3>
             <nav className="flex flex-col gap-2.5" aria-label="Services navigation">
-              {SERVICE_LINKS.map((link) => (
+              {SERVICE_ITEMS.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}

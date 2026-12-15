@@ -4,9 +4,9 @@
 
   .shero { min-height: 86vh; display: flex; align-items: center; overflow: hidden; padding: 130px 0 70px; }
   .shero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
-  .shero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--ob), transparent 28%), linear-gradient(90deg, rgba(10, 10, 11, 0.9) 18%, transparent 68%); }
+  .shero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 11, 0.94), rgba(10, 10, 11, 0.7) 72px, transparent 190px), linear-gradient(0deg, var(--ob), transparent 28%), linear-gradient(90deg, rgba(10, 10, 11, 0.9) 18%, transparent 68%); }
   .shero .wrap { position: relative; z-index: 1; width: 100%; }
-  .shero h1 { max-width: 13ch; }
+  .shero h1 { max-width: 15ch; }
   .shero p { margin-top: 22px; max-width: 42ch; font-size: 1rem; color: var(--si); }
 
   .choices { padding: 90px 0 110px; }
@@ -19,6 +19,12 @@
   .pair li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
   .pair li svg, .record li svg { color: var(--go); flex: none; margin-top: 5px; }
   .aside { margin-top: 28px; }
+
+  .pair.rows { grid-template-columns: 1fr; gap: 64px; }
+  .pair.rows article { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; background: none; border-radius: 0; }
+  .pair.rows img { aspect-ratio: 16 / 10; border-radius: 4px; }
+  .pair.rows article > div { padding: 0; }
+  .pair.rows article:nth-child(even) img { order: 2; }
 
   .walk { background: var(--ch); padding: 110px 0; }
   .stages { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border: 1px solid var(--br); border-radius: 5px; overflow: hidden; }
@@ -49,21 +55,53 @@
   .incl dt { color: #fff; font-weight: 500; }
   .incl dd { color: var(--soft); margin-top: 4px; }
 
+  .steps { padding: 100px 0 120px; }
+  .steps .wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: start; }
+  .steps .side { position: sticky; top: 110px; }
+  .steps .side img { width: 100%; height: auto; margin-top: 36px; border-radius: 4px; }
+  .steps ol { list-style: none; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 64px 1fr; padding: 38px 0; border-top: 1px solid var(--line); }
+  .steps li > b { font: 400 2.2rem/1 "Playfair Display", serif; color: var(--go); }
+  .steps h3 { font-size: 1.6rem; margin-bottom: 10px; }
+  .steps dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+  .steps dt { font-size: 14.5px; color: var(--go); margin-bottom: 4px; }
+  .steps dd { color: var(--si); font-size: 15.5px; }
+
+  .straight { padding: 130px 0; background: linear-gradient(0deg, var(--ob), rgba(10, 10, 11, 0.72) 40%, var(--ob)), url(/services/bridge-night.webp) center / cover; }
+  .straight .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .straight h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+  .straight ul { list-style: none; padding: 0; margin-top: 28px; }
+  .straight li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(229, 231, 235, 0.24); }
+  .straight li svg { color: var(--go); flex: none; margin-top: 5px; }
+
+  .incl.photo-right .wrap { grid-template-columns: 1.1fr 0.9fr; }
+  .incl.photo-right img { order: 2; }
+  .incl.columns .wrap { display: block; }
+  .incl.columns dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
+
   .cta { background-image: linear-gradient(90deg, rgba(10, 10, 11, 0.96) 25%, rgba(10, 10, 11, 0.25) 80%), linear-gradient(0deg, var(--ob), transparent 25%, transparent 75%, var(--ob)), var(--cta-image); }
 
   @media (max-width: 860px) {
-    .pair, .panel, .incl .wrap { grid-template-columns: 1fr; }
+    .pair, .panel, .incl .wrap, .steps .wrap, .straight .wrap { grid-template-columns: 1fr; }
+    .steps .wrap, .straight .wrap { gap: 48px; }
+    .steps .side { position: static; }
+    .pair.rows article, .incl.photo-right .wrap, .incl.columns dl { grid-template-columns: 1fr; gap: 0; }
+    .pair.rows article { gap: 26px; }
+    .pair.rows article:nth-child(even) img, .incl.photo-right img { order: 0; }
+    .incl.photo-right .wrap { gap: 36px; }
     .panel { gap: 30px; }
     .incl .wrap { gap: 36px; }
     .incl img { min-height: 0; aspect-ratio: 16 / 10; height: auto; }
   }
   @media (max-width: 560px) {
     .shero { align-items: flex-end; min-height: 92vh; padding-bottom: 44px; }
-    .shero::after { background: linear-gradient(0deg, var(--ob) 46%, rgba(10, 10, 11, 0.2)); }
+    .shero::after { background: linear-gradient(180deg, rgba(10, 10, 11, 0.9), transparent 130px), linear-gradient(0deg, var(--ob) 46%, rgba(10, 10, 11, 0.2)); }
     .shero > img { height: 66%; object-position: 76% center; }
-    .choices, .walk { padding: 72px 0; }
+    .choices, .walk, .steps, .straight { padding: 72px 0; }
+    .steps li { grid-template-columns: 44px 1fr; padding: 30px 0; }
+    .steps dl { grid-template-columns: 1fr; gap: 16px; }
     .incl { padding: 76px 0 20px; }
-    .pair article > div { padding: 26px 22px 28px; }
+    .pair:not(.rows) article > div { padding: 26px 22px 28px; }
     .stages { grid-template-columns: 1fr 1fr; }
     .stages button:nth-child(odd) { border-left: 0; }
     .stages button:nth-child(n + 3) { border-top: 1px solid var(--br); }

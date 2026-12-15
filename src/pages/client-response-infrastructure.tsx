@@ -1,86 +1,66 @@
-import { ServicePageLayout, type ServicePageContent } from "@/components/service-page-layout"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/sections/footer"
-import { PageSEO } from "@/components/page-seo"
-import { JsonLd } from "@/components/json-ld"
-import { organizationSchema, buildServiceSchema, buildWebPageSchema, buildBreadcrumbSchema } from "@/lib/schema"
+import { FollowUpThread } from "@/components/service/demos/follow-up-thread"
+import { ServicePage, type ServicePageData } from "@/components/service/service-page"
 
-const pageSchemas = [
-  organizationSchema,
-  buildServiceSchema({
-    name: "Lead Follow-Up Automation",
-    description:
-      "AI-driven intake, follow-up automation, and routing systems that ensure every lead receives a fast, qualified response. Designed for businesses that need to scale communication without adding staff.",
-    url: "/lead-follow-up-automation",
-    serviceType: "Communication Automation and Lead Response Systems",
-  }),
-  buildWebPageSchema({
-    name: "Lead Follow-Up Automation — BlackVault Group",
-    description:
-      "AI-powered intake, follow-up, and routing systems that ensure every lead gets a fast, qualified response, without adding headcount or manual work to your team.",
-    url: "/lead-follow-up-automation",
-    breadcrumb: [
-      { name: "Home", url: "/" },
-      { name: "Lead Follow-Up Automation", url: "/lead-follow-up-automation" },
+const data: ServicePageData = {
+  service: "followUp",
+  seo: {
+    title: "Lead Follow-Up Automation for Small Business | BlackVault Group",
+    description: "Reply to new leads, ask the right questions and keep following up by email, text or phone, with your team stepping in when it matters.",
+    serviceName: "Lead Follow-Up Automation",
+    serviceType: "Lead Management Automation",
+  },
+  hero: {
+    title: "Follow up, even when you're busy.",
+    sub: "New leads get a reply, the right questions and a reminder if they go quiet. Your team steps in when there's a real conversation to have.",
+    image: "/services/follow-up-hero.webp",
+  },
+  choices: {
+    title: "New leads, or the ones that went quiet",
+    intro: "Most businesses have both problems. We usually start with new leads, because that stops the pile from growing.",
+    items: [
+      {
+        title: "New leads",
+        desc: "For inquiries that arrive while you're working, driving or asleep.",
+        points: ["A first reply that fits what they asked", "A few questions to see if it's a fit", "A time to talk, offered from your calendar", "The right person told about it"],
+        image: "/home/process.webp",
+      },
+      {
+        title: "Quiet leads",
+        desc: "For quotes and conversations nobody got back to.",
+        points: ["A check-in after a quote goes out", "Messages spaced the way you would", "It stops when they reply or opt out", "Past contacts sorted by who to call"],
+        image: "/home/reporting.webp",
+      },
     ],
-  }),
-  buildBreadcrumbSchema([
-    { name: "Home", url: "/" },
-    { name: "Lead Follow-Up Automation", url: "/lead-follow-up-automation" },
-  ]),
-]
-
-const content: ServicePageContent = {
-  eyebrow: "LEAD FOLLOW-UP AUTOMATION",
-  headlineLine1: "Faster response.",
-  headlineLine2: "No added overhead.",
-  subtext: "AI-driven systems that handle client communication, intake, and follow-up without adding headcount or slowing your team down.",
-  paragraphs: [
-    "Slow follow-up is a revenue problem. A lead that does not hear back within minutes is a lead that has already moved on. Most businesses lose deals not because of their product or pricing, but because their response infrastructure is not built to keep up with demand.",
-    "We design and deploy the systems that close that gap — AI-powered intake flows, automated follow-up sequences, and intelligent routing logic that ensures every inquiry gets a qualified, timely response, regardless of when it arrives or how many come in at once.",
-    "The result is a client-facing operation that feels premium and responsive at scale, without the staffing overhead. Your team engages when it matters. The system handles everything else.",
+    note: "You approve the wording before anything is sent in your name.",
+  },
+  demo: <FollowUpThread />,
+  layout: { demoFirst: true, included: "photo-right" },
+  included: {
+    title: "What you get",
+    image: "/home/strategy.webp",
+    items: [
+      { title: "A review of your leads", desc: "Where they come from, how long they wait and where they stall." },
+      { title: "Messages in your voice", desc: "Written with you, for each kind of lead you get." },
+      { title: "Questions and routing", desc: "Simple rules for who is a fit and who should hear about it." },
+      { title: "A link to your CRM", desc: "Every message and answer saved on the customer's record." },
+      { title: "A way to step in", desc: "Your team can take over any conversation, and the system stays out of it." },
+    ],
+  },
+  faq: [
+    { q: "Will people know it's automated?", a: "We suggest being open about it, and always giving people an easy way to reach a person. The messages are written with you, so they still sound like your business." },
+    { q: "How often will it message someone?", a: "As often as you decide. We set the spacing and a stopping point together, and it stops when someone replies or opts out." },
+    { q: "Are there rules about texting and calling leads?", a: "Yes. People generally need to agree to automated texts and calls, and must be able to opt out. We build consent and opt-outs in, and suggest you check the rules for your industry with a lawyer." },
+    { q: "Do we need a CRM first?", a: "It helps, because the conversation needs somewhere to live. If you don't have one, we can set up a simple one as part of the work." },
+    { q: "What does it cost?", a: "It depends on how many lead sources and channels you use. You get a written scope and price before any work begins, including any messaging or software fees we know about." },
   ],
-  leftCaption: "Response workflow audit and intake mapping",
-  rightCaption: "Automation build and CRM integration",
-  leftImage: "/advisory-sessions.webp",
-  rightImage: "/advisory-decisions.webp",
-  heroImage: "/hero-executive-advisory.webp",
-  includedItems: [
-    {
-      title: "Response Workflow Audit",
-      description: "A full review of how leads and client inquiries currently move through your business: where they come from, where they stall, and what it costs you.",
-    },
-    {
-      title: "Intake Automation",
-      description: "Structured intake systems that capture, qualify, and route new inquiries automatically, without manual intervention from your team.",
-    },
-    {
-      title: "Follow-Up Systems",
-      description: "Automated follow-up sequences built around your specific sales cycle, designed to stay active until a decision is made.",
-    },
-    {
-      title: "CRM and Pipeline Integration",
-      description: "Every system integrates cleanly into your existing CRM and pipeline tools so nothing falls through the cracks and your data stays current.",
-    },
-  ],
-  ctaHeadline: "Never lose a lead to slow follow-up again.",
-  ctaSubtext: "We build the infrastructure that keeps your pipeline moving.",
+  related: ["crm", "agents", "websites"],
+  cta: {
+    title: "Tell us what happens to a lead today.",
+    sub: "Walk us through the last one that came in. We'll show you where it could have stalled.",
+    image: "/services/bridge-night.webp",
+  },
 }
 
 export function ClientResponseInfrastructurePage() {
-  return (
-    <>
-      <PageSEO
-        title="Lead Follow-Up Automation for Small Business | BlackVault Group"
-        description="Improve lead intake, response, qualification, routing, and follow-up with systems designed around your existing sales process and CRM."
-        canonicalPath="/lead-follow-up-automation"
-      />
-      <JsonLd schema={pageSchemas} />
-      <Navigation />
-      <div style={{ paddingTop: "72px" }}>
-        <ServicePageLayout content={content} />
-        <Footer />
-      </div>
-    </>
-  )
+  return <ServicePage data={data} />
 }
