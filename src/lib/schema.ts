@@ -9,6 +9,7 @@ export const organizationSchema = {
   name: "BlackVault Group LLC",
   alternateName: "BlackVault Group",
   url: BASE_URL,
+  logo: `${BASE_URL}/logo-512.png`,
   description:
     "BlackVault Group LLC is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how each business works.",
   foundingLocation: {
@@ -43,6 +44,7 @@ export const websiteSchema = {
   "@id": `${BASE_URL}/#website`,
   url: BASE_URL,
   name: "BlackVault Group",
+  alternateName: ["BlackVault Group LLC", "BVG"],
   publisher: {
     "@id": `${BASE_URL}/#organization`,
   },
