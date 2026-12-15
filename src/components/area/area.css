@@ -1,0 +1,47 @@
+/* Local pages. Everything else comes from home.css and service.css. */
+.bv-area {
+  .shero nav { font-size: 15px; color: var(--soft); margin-bottom: 24px; }
+  .shero nav a:hover { color: #fff; }
+  .shero h1 { max-width: 17ch; }
+
+  .region { padding: 90px 0 110px; }
+  .region .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 72px; }
+  .region p + p { margin-top: 22px; }
+
+  .cities { background: var(--ch); padding: 110px 0; }
+  .cities dl { margin-top: 48px; border-bottom: 1px solid var(--line); }
+  .cities dl > div { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 72px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+  .cities dt { font: 400 clamp(1.6rem, 3.2vw, 2.5rem)/1.15 "Playfair Display", serif; color: #fff; }
+  .cities dd { color: var(--si); max-width: 52ch; }
+  .cities .aside a { color: #fff; text-decoration: underline; text-decoration-color: var(--go); text-underline-offset: 5px; }
+
+  .visit { padding: 120px 0 40px; }
+  .visit .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: center; }
+  .visit img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: right; border-radius: 4px; }
+  .visit p { margin-top: 18px; }
+  .visit .trades { color: #fff; padding-top: 22px; margin-top: 26px; border-top: 1px solid var(--br); }
+
+  .fixes { padding: 90px 0 110px; }
+  .fixes table { width: 100%; margin-top: 48px; border-collapse: collapse; }
+  .fixes th { text-align: left; font-weight: 500; }
+  .fixes thead th { color: var(--go); font-size: 15px; padding-bottom: 16px; }
+  .fixes tbody tr { border-top: 1px solid var(--line); }
+  .fixes tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .fixes tbody th { width: 42%; padding: 26px 48px 26px 0; font: 400 1.3rem/1.35 "Playfair Display", serif; color: #fff; vertical-align: top; }
+  .fixes td { padding: 28px 32px 28px 0; color: var(--soft); vertical-align: top; }
+  .fixes td:last-child { padding-right: 0; white-space: nowrap; text-align: right; }
+  .fixes td a { display: inline-flex; align-items: center; gap: 10px; color: #DDB987; }
+  .fixes td a:hover { color: #fff; }
+
+  @media (max-width: 860px) {
+    .region, .fixes, .cities { padding: 72px 0; }
+    .visit { padding: 76px 0 10px; }
+    .region .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 30px; }
+    .cities dl > div { grid-template-columns: 1fr; gap: 8px; }
+    .fixes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fixes tbody tr, .fixes tbody th, .fixes td { display: block; width: auto; }
+    .fixes tbody tr { padding: 24px 0; }
+    .fixes tbody th, .fixes td { padding: 0 0 10px; }
+    .fixes td:last-child { text-align: left; padding-bottom: 0; }
+  }
+}
