@@ -20,6 +20,7 @@ export function HamptonRoadsPage() {
   return (
     <AreaPage
       name="Hampton Roads"
+      state="Virginia"
       path="/hampton-roads-ai-consulting"
       title="AI Consulting and Automation in Hampton Roads | BlackVault Group"
       description="Custom CRMs, websites, automations and AI agents for Hampton Roads businesses, from AI consultants in Norfolk, Virginia."

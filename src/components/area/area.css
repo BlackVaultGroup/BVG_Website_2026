@@ -33,9 +33,27 @@
   .fixes td a { display: inline-flex; align-items: center; gap: 10px; color: #DDB987; }
   .fixes td a:hover { color: #fff; }
 
+  .year { padding: 90px 0 30px; }
+  .year .chart { --side: 250px; margin-top: 52px; }
+  .year .months { display: grid; grid-template-columns: repeat(12, 1fr); margin-left: var(--side); padding-bottom: 14px; font-size: 14px; color: var(--soft); }
+  .year ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .year li { display: grid; grid-template-columns: var(--side) 1fr; row-gap: 18px; padding: 30px 0; border-top: 1px solid var(--line); }
+  .year h3 { font: 400 1.5rem/1.2 "Playfair Display", serif; color: #fff; }
+  .year .when { margin-top: 6px; font-size: 15px; color: #DDB987; }
+  .year .track { display: grid; grid-template-columns: repeat(12, 1fr); align-self: center; height: 14px; background: var(--ch); border-radius: 3px; }
+  .year .track i { grid-row: 1; border-radius: 3px; background: linear-gradient(90deg, var(--br), var(--go)); }
+  .year .help { grid-column: 2; max-width: 62ch; color: var(--soft); }
+  .year .help b { font-weight: 500; color: #fff; }
+
   @media (max-width: 860px) {
     .region, .fixes, .cities { padding: 72px 0; }
     .visit { padding: 76px 0 10px; }
+    .year { padding: 72px 0 10px; }
+    .year .chart { --side: 0px; }
+    .year .months { font-size: 0; }
+    .year .months span::first-letter { font-size: 14px; }
+    .year li { grid-template-columns: 1fr; }
+    .year .help { grid-column: 1; }
     .region .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 30px; }
     .cities dl > div { grid-template-columns: 1fr; gap: 8px; }
     .fixes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

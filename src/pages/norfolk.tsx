@@ -22,6 +22,7 @@ export function NorfolkPage() {
   return (
     <AreaPage
       name="Norfolk"
+      state="Virginia"
       path="/ai-consulting-norfolk"
       title="AI Consulting and Automation in Norfolk, Virginia | BlackVault Group"
       description="AI consultants in Norfolk, Virginia. We build CRMs, websites, automations and AI agents around how your business already works."

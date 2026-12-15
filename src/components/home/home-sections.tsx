@@ -75,7 +75,7 @@ export function HomeSections() {
               <Link className="btn ghost" to="/how-it-works">How it works</Link>
             </div>
           </div>
-          <img src="/home/leverage.webp" alt="" width="1100" height="581" loading="lazy" decoding="async" />
+          <img src="/home/order.webp" alt="Tangled gold threads pass through a brass ring and come out straight" width="1344" height="752" loading="lazy" decoding="async" />
         </div>
       </section>
 

@@ -16,6 +16,7 @@ import "./area.css"
 interface AreaPageProps {
   name: string
   path: string
+  state: string
   title: string
   description: string
   /** Pages above this one, after Home. */
@@ -28,12 +29,12 @@ interface AreaPageProps {
 }
 
 /** Frame shared by the local pages. The middle of each page is its own. */
-export function AreaPage({ name, path, title, description, parents = [], hero, faq, services, cta, children }: AreaPageProps) {
+export function AreaPage({ name, state, path, title, description, parents = [], hero, faq, services, cta, children }: AreaPageProps) {
   const above = [{ name: "Home", url: "/" }, ...parents]
   const breadcrumb = [...above, { name, url: path }]
   const schemas = [
     organizationSchema,
-    buildServiceSchema({ name: `AI Consulting and Automation in ${name}`, description, url: path, serviceType: "AI Consulting and Business Automation", areaServed: `${name}, Virginia` }),
+    buildServiceSchema({ name: `AI Consulting and Automation in ${name}`, description, url: path, serviceType: "AI Consulting and Business Automation", areaServed: `${name}, ${state}` }),
     buildWebPageSchema({ name: title, description, url: path, breadcrumb }),
     buildBreadcrumbSchema(breadcrumb),
     buildFAQPageSchema(faq.map((item) => ({ question: item.q, answer: item.a }))),

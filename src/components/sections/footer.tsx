@@ -87,6 +87,7 @@ export function Footer() {
             <nav className="flex flex-col gap-2.5" aria-label="Service areas navigation">
               <Link to="/hampton-roads-ai-consulting" className="w-fit font-body text-sm font-light text-bv-text-primary no-underline transition-colors duration-200 hover:text-bv-accent">Hampton Roads</Link>
               <Link to="/ai-consulting-norfolk" className="w-fit font-body text-sm font-light text-bv-text-muted no-underline transition-colors duration-200 hover:text-bv-text-secondary">Norfolk</Link>
+              <Link to="/ai-consulting-phoenix" className="w-fit font-body text-sm font-light text-bv-text-muted no-underline transition-colors duration-200 hover:text-bv-text-secondary">Phoenix</Link>
             </nav>
           </div>
         </div>

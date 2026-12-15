@@ -11,6 +11,7 @@ export const ROUTES = [
   { path: "/about", modified: "2026-12-15" },
   { path: "/hampton-roads-ai-consulting", modified: "2026-12-15" },
   { path: "/ai-consulting-norfolk", modified: "2026-12-15" },
+  { path: "/ai-consulting-phoenix", modified: "2026-12-15" },
   { path: "/articles", modified: "2026-08-20" },
   { path: "/articles/what-should-my-business-automate-first", modified: "2026-08-20" },
   { path: "/articles/where-to-start-with-ai-automation", modified: "2026-08-20" },

@@ -20,6 +20,7 @@ import { ArticlesPage } from "@/pages/articles"
 import { ArticleDetailPage } from "@/pages/article-detail"
 import { HamptonRoadsPage } from "@/pages/hampton-roads"
 import { NorfolkPage } from "@/pages/norfolk"
+import { PhoenixPage } from "@/pages/phoenix"
 import { NotFoundPage } from "@/pages/not-found"
 
 function ScrollToTop() {
@@ -140,6 +141,7 @@ export function AppRoutes() {
         <Route path="/articles/:slug" element={<Suspense fallback={<PageLoader />}><ArticleDetailPage /></Suspense>} />
         <Route path="/hampton-roads-ai-consulting" element={<Suspense fallback={<PageLoader />}><HamptonRoadsPage /></Suspense>} />
         <Route path="/ai-consulting-norfolk" element={<Suspense fallback={<PageLoader />}><NorfolkPage /></Suspense>} />
+        <Route path="/ai-consulting-phoenix" element={<Suspense fallback={<PageLoader />}><PhoenixPage /></Suspense>} />
         <Route path="/ai-consulting-virginia-beach" element={<Navigate to="/ai-consulting-norfolk" replace />} />
         <Route
           path="/privacy-policy"
