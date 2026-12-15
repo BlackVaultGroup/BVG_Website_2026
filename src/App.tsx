@@ -1,15 +1,8 @@
 import { Suspense, useEffect } from "react"
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom"
 import { Navigation } from "@/components/navigation"
-import { Hero } from "@/components/sections/hero"
-import { WindowReveal } from "@/components/sections/window-reveal"
-import { Services } from "@/components/sections/services"
-import { RevenueOps } from "@/components/sections/revenue-ops"
-import { Proof } from "@/components/sections/proof"
-import { FAQ } from "@/components/sections/faq"
-import { CTAClose } from "@/components/sections/cta-close"
+import { HomeSections } from "@/components/home/home-sections"
 import { Footer } from "@/components/sections/footer"
-import { SectionSeparator } from "@/components/section-separator"
 import { PageSEO } from "@/components/page-seo"
 import { JsonLd } from "@/components/json-ld"
 import { organizationSchema, websiteSchema, buildWebPageSchema, buildFAQSchema } from "@/lib/schema"
@@ -36,9 +29,9 @@ function ScrollToTop() {
 }
 
 const homePageSchema = buildWebPageSchema({
-  name: "AI Automation for Small Business | BlackVault Group",
+  name: "AI Consultants: CRMs, Websites and Automation | BlackVault Group",
   description:
-    "BlackVault Group designs practical AI systems for lead response, phone answering, repetitive workflows, and operational bottlenecks in small and mid-sized businesses.",
+    "BlackVault Group is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how your business works.",
   url: "/",
 })
 
@@ -63,25 +56,13 @@ function HomePage() {
   return (
     <>
       <PageSEO
-        title="AI Automation for Small Business | BlackVault Group"
-        description="BlackVault Group designs practical AI systems for lead response, phone answering, repetitive workflows, and operational bottlenecks in small and mid-sized businesses."
+        title="AI Consultants: CRMs, Websites and Automation | BlackVault Group"
+        description="BlackVault Group is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how your business works."
         canonicalPath="/"
       />
       <JsonLd schema={[organizationSchema, websiteSchema, homePageSchema, faqSchema]} />
       <Navigation />
-      <main>
-        <Hero />
-        <WindowReveal />
-        <SectionSeparator />
-        <Services />
-        <SectionSeparator />
-        <RevenueOps />
-        <SectionSeparator />
-        <Proof />
-        <SectionSeparator />
-        <FAQ />
-        <CTAClose />
-      </main>
+      <HomeSections />
       <Footer />
     </>
   )

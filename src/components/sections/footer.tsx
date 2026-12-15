@@ -26,11 +26,13 @@ export function Footer() {
 
           {/* Brand column */}
           <div className="col-span-2 sm:col-span-1 flex flex-col gap-4">
-            <p className="font-display text-lg font-light tracking-[-0.01em] text-bv-text-primary">
+            <img src="/logo.svg" alt="" width="62" height="72" className="h-[72px] w-auto self-start" loading="lazy" />
+            <p className="font-display text-lg tracking-[-0.01em] text-bv-text-primary">
               BlackVault Group
             </p>
+            <p className="font-body text-sm text-bv-accent">Systems for a higher standard.</p>
             <p className="max-w-[28ch] font-body text-sm font-light leading-relaxed text-bv-text-muted">
-              Operational AI systems for founders and operators who build to scale.
+              CRMs, websites, automations and AI agents, custom built for any kind of business.
             </p>
             <p className="max-w-[31ch] font-body text-xs font-light leading-relaxed text-bv-text-muted">
               Based in Norfolk, Virginia and the Phoenix, Arizona area. Serving businesses across the U.S.
