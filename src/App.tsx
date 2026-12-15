@@ -32,9 +32,9 @@ function ScrollToTop() {
 }
 
 const homePageSchema = buildWebPageSchema({
-  name: "AI Consultants: CRMs, Websites and Automation | BlackVault Group",
+  name: "BlackVault Group | AI Consultants for CRMs, Websites & Automation",
   description:
-    "BlackVault Group is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how your business works.",
+    "We build custom CRMs, websites, automations and AI agents around how your business works. Based in Norfolk, VA and the Phoenix, AZ area. Book a call.",
   url: "/",
 })
 
@@ -59,8 +59,8 @@ function HomePage() {
   return (
     <>
       <PageSEO
-        title="AI Consultants: CRMs, Websites and Automation | BlackVault Group"
-        description="BlackVault Group is an AI consultancy that designs and builds CRMs, websites, automations and AI agents around how your business works."
+        title="BlackVault Group | AI Consultants for CRMs, Websites & Automation"
+        description="We build custom CRMs, websites, automations and AI agents around how your business works. Based in Norfolk, VA and the Phoenix, AZ area. Book a call."
         canonicalPath="/"
       />
       <JsonLd schema={[organizationSchema, websiteSchema, homePageSchema, faqSchema]} />

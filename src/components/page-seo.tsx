@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async"
 
 const BASE_URL = "https://blackvaultgroupllc.com"
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.webp`
+const DEFAULT_OG_IMAGE = `${BASE_URL}/link-preview.jpg`
 
 interface PageSEOProps {
   title: string
@@ -25,6 +25,8 @@ export function PageSEO({
   modifiedTime,
 }: PageSEOProps) {
   const url = `${BASE_URL}${canonicalPath}`
+  // Link previews need a full address, and article images are stored as paths.
+  const image = ogImage.startsWith("/") ? `${BASE_URL}${ogImage}` : ogImage
 
   return (
     <Helmet>
@@ -44,9 +46,9 @@ export function PageSEO({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image" content={image} />
+      {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:width" content="1200" />}
+      {ogImage === DEFAULT_OG_IMAGE && <meta property="og:image:height" content="630" />}
       <meta property="og:locale" content="en_US" />
       {type === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {type === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
@@ -57,7 +59,7 @@ export function PageSEO({
       <meta name="twitter:site" content="@BlackVaultGroup" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image" content={image} />
     </Helmet>
   )
 }
