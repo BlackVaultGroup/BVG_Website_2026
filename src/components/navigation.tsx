@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { useScheduleCall } from "@/components/schedule-call-provider"
 
 const SERVICE_DROPDOWN_ITEMS = [
-  { label: "Operational AI Systems", path: "/operational-ai-systems" },
+  { label: "CRMs", path: "/operational-ai-systems" },
   { label: "Lead Follow-Up Automation", path: "/lead-follow-up-automation" },
   { label: "Intelligent Workflows", path: "/intelligent-workflows" },
   { label: "Voice AI Systems", path: "/voice-ai-systems" },

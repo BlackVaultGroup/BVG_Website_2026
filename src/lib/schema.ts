@@ -20,7 +20,7 @@ export const organizationSchema = {
     name: "United States",
   },
   knowsAbout: [
-    "Operational AI Systems",
+    "CRM Setup and Custom CRMs",
     "Workflow Automation",
     "Business Process Automation",
     "AI Integration",

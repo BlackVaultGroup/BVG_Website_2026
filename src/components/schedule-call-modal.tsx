@@ -24,7 +24,7 @@ interface ScheduleCallModalProps {
 type Step = "form" | "booking" | "bot-success"
 
 const INQUIRY_OPTIONS = [
-  { value: "operational-ai-systems", label: "Operational AI Systems" },
+  { value: "operational-ai-systems", label: "CRM Setup or Custom CRM" },
   { value: "lead-follow-up-automation", label: "Lead Follow-Up Automation" },
   { value: "intelligent-workflows", label: "Intelligent Workflows" },
   { value: "voice-ai-systems", label: "Voice AI Systems" },

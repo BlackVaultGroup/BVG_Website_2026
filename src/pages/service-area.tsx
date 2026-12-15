@@ -9,7 +9,7 @@ import { useScheduleCall } from "@/components/schedule-call-provider"
 import { NotFoundPage } from "@/pages/not-found"
 
 const SERVICE_LINKS = [
-  { label: "Operational AI Systems", path: "/operational-ai-systems" },
+  { label: "CRM Setup and Custom CRMs", path: "/operational-ai-systems" },
   { label: "Lead Follow-Up Automation", path: "/lead-follow-up-automation" },
   { label: "Intelligent Workflows", path: "/intelligent-workflows" },
   { label: "Voice AI Systems", path: "/voice-ai-systems" },

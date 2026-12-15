@@ -1,4 +1,4 @@
-/* Home page styles. Everything is nested under .bv-home so other pages are unaffected. */
+/* Home page styles, also used by the new service pages. Nested under .bv-home so older pages are unaffected. */
 .bv-home {
   --ob: var(--bv-bg-primary);
   --ch: var(--bv-bg-secondary);

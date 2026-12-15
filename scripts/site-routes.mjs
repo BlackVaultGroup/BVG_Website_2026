@@ -1,8 +1,8 @@
 export const SITE_ORIGIN = "https://blackvaultgroupllc.com"
 export const ROUTES = [
-  { path: "/", modified: "2026-08-20" },
+  { path: "/", modified: "2026-12-15" },
   { path: "/how-it-works", modified: "2026-08-19" },
-  { path: "/operational-ai-systems", modified: "2026-08-19" },
+  { path: "/operational-ai-systems", modified: "2026-12-15" },
   { path: "/lead-follow-up-automation", modified: "2026-08-19" },
   { path: "/intelligent-workflows", modified: "2026-08-19" },
   { path: "/voice-ai-systems", modified: "2026-08-19" },

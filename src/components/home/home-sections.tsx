@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, CalendarCheck, MessageSquare, Plus, Repeat } from "lucide-react"
+import { CalendarCheck, MessageSquare, Plus, Repeat } from "lucide-react"
+import { BookButton } from "@/components/book-button"
 import { VaultExplorer } from "@/components/home/vault-explorer"
 import { useScheduleCall } from "@/components/schedule-call-provider"
 import { FAQ_ITEMS } from "@/content/faqs"
@@ -23,15 +24,6 @@ const PROCESS = [
 ]
 
 const INDUSTRIES = ["Real Estate & Hospitality", "Marketing & Media", "Robotics", "Consumer Brands"]
-
-function BookButton() {
-  const { openModal } = useScheduleCall()
-  return (
-    <button type="button" className="btn" onClick={openModal}>
-      Book a call <ArrowRight size={18} aria-hidden="true" />
-    </button>
-  )
-}
 
 function ServiceCard({ service, wide }: { service: HomeService; wide: boolean }) {
   const { openModal } = useScheduleCall()
