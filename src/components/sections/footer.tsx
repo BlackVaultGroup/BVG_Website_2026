@@ -33,7 +33,7 @@ export function Footer() {
               Operational AI systems for founders and operators who build to scale.
             </p>
             <p className="max-w-[31ch] font-body text-xs font-light leading-relaxed text-bv-text-muted">
-              Based in Norfolk, serving businesses throughout Hampton Roads and across the U.S.
+              Based in Norfolk, Virginia and the Phoenix, Arizona area. Serving businesses across the U.S.
             </p>
           </div>
 

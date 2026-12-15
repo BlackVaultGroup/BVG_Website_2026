@@ -3,6 +3,8 @@ import { Reveal } from "@/components/reveal"
 const INDUSTRIES = [
   "Real Estate & Hospitality",
   "Marketing & Media",
+  "Robotics",
+  "Consumer Brands",
 ]
 
 export function Proof() {
@@ -16,7 +18,7 @@ export function Proof() {
         </Reveal>
         <Reveal delay={100}>
           <h2 className="m-0 mb-10 max-w-[24ch] font-display text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.15] tracking-[-0.01em] text-bv-text-primary">
-            Built for businesses that run on fast response.
+            Built for operators across industries.
           </h2>
         </Reveal>
         <Reveal delay={200}>
