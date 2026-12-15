@@ -71,8 +71,8 @@ export function CalBookingEmbed({ name, email }: CalBookingEmbedProps) {
           cssVarsPerTheme: {
             light: {
               "cal-brand": "#C19A6B",
-              "cal-bg": "#0F0B0A",
-              "cal-bg-emphasis": "#221D1B",
+              "cal-bg": "#0A0A0B",
+              "cal-bg-emphasis": "#1A1A1D",
               "cal-border": "rgba(193,154,107,0.22)",
               "cal-text": "#FFFFFF",
               "cal-text-emphasis": "#FFFFFF",
@@ -80,8 +80,8 @@ export function CalBookingEmbed({ name, email }: CalBookingEmbedProps) {
             },
             dark: {
               "cal-brand": "#C19A6B",
-              "cal-bg": "#0F0B0A",
-              "cal-bg-emphasis": "#221D1B",
+              "cal-bg": "#0A0A0B",
+              "cal-bg-emphasis": "#1A1A1D",
               "cal-border": "rgba(193,154,107,0.22)",
               "cal-text": "#FFFFFF",
               "cal-text-emphasis": "#FFFFFF",
@@ -119,88 +119,24 @@ export function CalBookingEmbed({ name, email }: CalBookingEmbedProps) {
   const showOverlay = state === "loading" || state === "error" || state === "unconfigured"
 
   return (
-    <div>
-      {state === "booked" && (
-        <div
-          role="status"
-          style={{
-            marginBottom: "1rem",
-            border: "1px solid rgba(193,154,107,0.3)",
-            backgroundColor: "rgba(193,154,107,0.08)",
-            padding: "0.875rem 1rem",
-            color: "#F2EDE6",
-            fontFamily: "'Jost', sans-serif",
-            fontSize: "0.875rem",
-          }}
-        >
-          Your booking was submitted. Please keep the Cal.com confirmation for your records.
-        </div>
-      )}
-
-      <div
-        style={{
-          position: "relative",
-          minHeight: "min(760px, 72vh)",
-          backgroundColor: "#0F0B0A",
-          borderRadius: "2px",
-          overflow: "hidden",
-        }}
-      >
-        <div ref={containerRef} style={{ width: "100%", minHeight: "min(760px, 72vh)" }} />
-
+    <div className="cal">
+      {state === "booked" && <p className="booked" role="status">You're booked. Keep the confirmation from Cal.com for your records.</p>}
+      <div className="frame">
+        <div ref={containerRef} className="embed" />
         {showOverlay && (
-          <div
-            role={state === "loading" ? "status" : "alert"}
-            aria-live="polite"
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "1rem",
-              padding: "2rem",
-              textAlign: "center",
-              backgroundColor: "#0F0B0A",
-              fontFamily: "'Jost', sans-serif",
-              color: "#A1A1AA",
-            }}
-          >
-            {state === "loading" ? (
-              <>
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[rgba(193,154,107,0.25)] border-t-[#C19A6B]" />
-                <p style={{ margin: 0 }}>Loading available times…</p>
-              </>
-            ) : (
-              <>
-                <p style={{ margin: 0, maxWidth: "42ch", lineHeight: 1.65 }}>
-                  {state === "unconfigured"
-                    ? "Your request was saved, but online scheduling is not configured yet. We will contact you within one business day."
-                    : "Your request was saved, but the calendar could not load. You can retry or open Cal.com directly."}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem" }}>
-                  {state === "error" && (
-                    <button
-                      type="button"
-                      onClick={() => setAttempt((value) => value + 1)}
-                      className="rounded-sm border border-bv-accent bg-transparent px-5 py-2.5 font-body text-sm font-medium text-bv-accent transition-colors hover:bg-bv-accent hover:text-bv-bg-primary"
-                    >
-                      Retry calendar
-                    </button>
-                  )}
-                  {calExternalUrl && (
-                    <a
-                      href={calExternalUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-sm bg-bv-accent px-5 py-2.5 font-body text-sm font-medium text-bv-bg-primary no-underline transition-colors hover:bg-bv-accent-hover"
-                    >
-                      Open Cal.com
-                    </a>
-                  )}
-                </div>
-              </>
+          <div className="cover" role={state === "loading" ? "status" : "alert"} aria-live="polite">
+            <p>
+              {state === "loading"
+                ? "Loading available times..."
+                : state === "unconfigured"
+                  ? "Thanks, we got your request. You'll hear from us within one business day to set up a time."
+                  : "We got your request, but the calendar didn't load. Try again, or open it in a new tab."}
+            </p>
+            {state === "error" && (
+              <div className="acts">
+                <button type="button" className="send" onClick={() => setAttempt((value) => value + 1)}>Try again</button>
+                {calExternalUrl && <a href={calExternalUrl} target="_blank" rel="noreferrer">Open the calendar</a>}
+              </div>
             )}
           </div>
         )}
