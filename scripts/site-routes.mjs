@@ -8,7 +8,7 @@ export const ROUTES = [
   { path: "/intelligent-workflows", modified: "2026-12-15" },
   { path: "/voice-ai-systems", modified: "2026-12-15" },
   { path: "/executive-ai-strategy", modified: "2026-12-15" },
-  { path: "/about", modified: "2026-08-19" },
+  { path: "/about", modified: "2026-12-15" },
   { path: "/hampton-roads-ai-consulting", modified: "2026-08-23" },
   { path: "/ai-consulting-norfolk", modified: "2026-08-23" },
   { path: "/articles", modified: "2026-08-20" },
